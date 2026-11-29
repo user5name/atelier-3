@@ -1,5 +1,5 @@
 describe('placeholder test', () => {
   it('passes a trivial assertion', () => {
-    expect(true).toBe(true);
+    expect(true).toBe(false);
   });
 });
