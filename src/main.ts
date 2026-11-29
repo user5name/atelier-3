@@ -96,4 +96,3 @@ export class App {
 }
 
 bootstrapApplication(App);
-export let unusedLintVar: any = 42;
