@@ -96,4 +96,3 @@ export class App {
 }
 
 bootstrapApplication(App);
-export const brokenBuildType: string = 12345;
