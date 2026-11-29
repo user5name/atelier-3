@@ -1,33 +1,35 @@
-name: Angular CI
+name: CI
 
 on:
   push:
     branches:
       - main
   pull_request:
+    branches:
+      - main
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - name: Récupérer le code
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - name: Configurer Node.js 22
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install dependencies
-        run: npm install
+          node-version: 22
+          cache: 'npm'
 
-      # - name: Run lint
-      #   run: npm run lint
-      - name: Skip lint (not configured)
-        run: echo "Lint not configured for this project"
+      - name: Installer les dépendances
+        run: npm ci
 
-      - name: Run unit tests
-        run: npx ng test demo --watch=false --browsers=ChromeHeadless
+      - name: Lancer le lint
+        run: npm run lint
 
-      - name: Build Angular app
-        run: npm run build
+      - name: Lancer les tests unitaires (headless, une seule fois)
+        run: npx ng test --watch=false --browsers=ChromeHeadless
+
+      - name: Compiler en production
+        run: npx ng build --configuration production
