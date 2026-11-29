@@ -244,7 +244,7 @@ import { SupabaseService, Note } from './supabase.service';
   `]
 })
 export class NotesComponent implements OnChanges {
-  @Input() selectedDate: string = '';
+  @Input() selectedDate = '';
   @Output() notesChanged = new EventEmitter<void>();
 
   notes: Note[] = [];

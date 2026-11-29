@@ -7,7 +7,16 @@ import {
   platformBrowserDynamicTesting,
 } from '@angular/platform-browser-dynamic/testing';
 
-declare const require: any;
+interface RequireContext {
+  keys: () => string[];
+  (id: string): unknown;
+}
+
+type RequireFn = ((id: string) => unknown) & {
+  context?: (path: string, deep?: boolean, filter?: RegExp) => RequireContext;
+};
+
+declare const require: RequireFn | undefined;
 
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
@@ -19,6 +28,6 @@ try {
     const context = require.context('./', true, /\.spec\.ts$/);
     context.keys().map(context);
   }
-} catch (e) {
+} catch {
   // Bundlers without require.context (esbuild) will skip dynamic spec loading.
 }

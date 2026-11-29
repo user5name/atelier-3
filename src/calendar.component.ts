@@ -152,8 +152,8 @@ export class CalendarComponent implements OnInit {
   currentMonth: number;
   currentYear: number;
   selectedDate: Date;
-  monthName: string = '';
-  noteDates: Set<string> = new Set();
+  monthName = '';
+  noteDates = new Set<string>();
 
   constructor(private supabaseService: SupabaseService) {
     const today = new Date();
